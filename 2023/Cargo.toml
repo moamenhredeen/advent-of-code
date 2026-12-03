@@ -1,0 +1,19 @@
+[package]
+name = "aoc2023"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+regex = "1.10"
+
+[[bin]]
+name = "y23d01"
+path = "src/bin/day01.rs"
+
+[[bin]]
+name = "y23d02"
+path = "src/bin/day02.rs"
+
+[[bin]]
+name = "y23d03"
+path = "src/bin/day03.rs"

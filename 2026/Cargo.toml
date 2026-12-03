@@ -1,0 +1,10 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "y26d01"
+path = "src/bin/day01.rs"
