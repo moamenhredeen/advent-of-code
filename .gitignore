@@ -1,3 +1,9 @@
+# rust
 /target
+
+# mdbook
 /book/src
 /book/book
+
+# intellij
+.idea/
