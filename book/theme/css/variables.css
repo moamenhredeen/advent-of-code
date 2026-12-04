@@ -1,0 +1,89 @@
+
+/* Globals */
+
+:root {
+    --sidebar-target-width: 300px;
+    --sidebar-width: min(var(--sidebar-target-width), 80vw);
+    --sidebar-resize-indicator-width: 8px;
+    --sidebar-resize-indicator-space: 2px;
+    --page-padding: 15px;
+    --content-max-width: 900px;
+    --menu-bar-height: 50px;
+    --mono-font: "Source Code Pro", Consolas, "Ubuntu Mono", Menlo, "DejaVu Sans Mono", monospace, monospace;
+    --code-font-size: 0.95em; /* please adjust the ace font size accordingly in editor.js */
+    --searchbar-margin-block-start: 5px;
+}
+
+/* Advent of Code palette, see https://adventofcode.com */
+
+:root {
+    --aoc-bg: #0f0f23;
+    --aoc-fg: #cccccc;
+    --aoc-white: #ffffff;
+    --aoc-green: #00cc00;
+    --aoc-green-dim: #009900;
+    --aoc-green-light: #99ff99;
+    --aoc-gold: #ffff66;
+    --aoc-grey: #666677;
+    --aoc-code-bg: #10101a;
+    --aoc-border: #333340;
+
+    --bg: var(--aoc-bg);
+    --fg: var(--aoc-fg);
+
+    --sidebar-bg: var(--aoc-bg);
+    --sidebar-fg: var(--aoc-green-dim);
+    --sidebar-non-existant: #505060;
+    --sidebar-active: var(--aoc-green-light);
+    --sidebar-spacer: var(--aoc-border);
+
+    --scrollbar: var(--aoc-border);
+
+    --icons: var(--aoc-green-dim);
+    --icons-hover: var(--aoc-green-light);
+
+    --links: var(--aoc-green-dim);
+
+    --inline-code-color: var(--aoc-white);
+
+    --theme-popup-bg: var(--aoc-bg);
+    --theme-popup-border: var(--aoc-border);
+    --theme-hover: var(--aoc-code-bg);
+
+    --quote-bg: var(--aoc-code-bg);
+    --quote-border: var(--aoc-border);
+
+    --warning-border: var(--aoc-gold);
+
+    --table-border-color: var(--aoc-border);
+    --table-header-bg: var(--aoc-code-bg);
+    --table-alternate-bg: #13132b;
+
+    --searchbar-border-color: var(--aoc-border);
+    --searchbar-bg: var(--aoc-code-bg);
+    --searchbar-fg: var(--aoc-fg);
+    --searchbar-shadow-color: var(--aoc-green);
+    --searchresults-header-fg: var(--aoc-grey);
+    --searchresults-border-color: var(--aoc-border);
+    --searchresults-li-bg: var(--aoc-code-bg);
+    --search-mark-bg: var(--aoc-green-dim);
+
+    --color-scheme: dark;
+
+    /* Same as `--icons` */
+    --copy-button-filter: invert(32%) sepia(98%) saturate(1800%) hue-rotate(100deg) brightness(95%) contrast(105%);
+    /* Same as `--sidebar-active` */
+    --copy-button-filter-hover: invert(89%) sepia(20%) saturate(900%) hue-rotate(60deg) brightness(105%) contrast(102%);
+
+    --footnote-highlight: var(--aoc-green);
+
+    --overlay-bg: rgba(15, 15, 35, 0.6);
+
+    --blockquote-note-color: var(--aoc-green-light);
+    --blockquote-tip-color: var(--aoc-green);
+    --blockquote-important-color: var(--aoc-white);
+    --blockquote-warning-color: var(--aoc-gold);
+    --blockquote-caution-color: #ff6666;
+
+    --sidebar-header-border-color: var(--aoc-border);
+}

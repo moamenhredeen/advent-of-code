@@ -1,0 +1,69 @@
+/*
+ * Advent of Code highlighting scheme: mostly plain text, with keywords in
+ * green and strings in gold, matching the colors of adventofcode.com.
+ */
+
+.hljs {
+    display: block;
+    overflow-x: auto;
+    background: var(--aoc-code-bg);
+    color: var(--aoc-fg);
+}
+
+.hljs-comment,
+.hljs-quote {
+    color: var(--aoc-grey);
+}
+
+.hljs-keyword,
+.hljs-selector-tag {
+    color: var(--aoc-green);
+}
+
+.hljs-title,
+.hljs-section {
+    color: var(--aoc-green-light);
+}
+
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet {
+    color: var(--aoc-gold);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-type,
+.hljs-meta {
+    color: var(--aoc-white);
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attribute,
+.hljs-attr,
+.hljs-params,
+.hljs-name,
+.hljs-tag,
+.hljs-regexp,
+.hljs-link {
+    color: var(--aoc-fg);
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: bold;
+}
+
+.hljs-addition {
+    color: var(--aoc-green);
+}
+
+.hljs-deletion {
+    color: #ff6666;
+}

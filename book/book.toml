@@ -1,0 +1,9 @@
+[book]
+title = "Advent of Code"
+authors = ["Moamen Hraden"]
+language = "en"
+src = "src"
+
+[output.html]
+site-url = "/advent-of-code/"
+git-repository-url = "https://github.com/moamenhredeen/advent-of-code"
