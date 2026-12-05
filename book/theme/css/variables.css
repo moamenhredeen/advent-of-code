@@ -34,6 +34,15 @@
     --io-hover: #c7cccb26;
     --io-underline: #c7cccb60;
 
+    /* Visible grid: rails on the column edges, faint rules across the whole
+       width above and below each row, hatched gutters outside the column. */
+    --io-rail: #333737;
+    --io-line: #262a2a;
+    --io-hatch: repeating-linear-gradient(-45deg, transparent 0 6px, #c7cccb0f 6px 7px);
+    /* Top and bottom border, stretched 100vw to both sides. The outset does
+       not cause scrolling and is clipped by the nearest scroll container. */
+    --io-rule: conic-gradient(var(--io-line) 0 0) 1 / 1px 0 / 0 100vw;
+
     --bg: var(--io-bg);
     --fg: var(--io-fg);
 

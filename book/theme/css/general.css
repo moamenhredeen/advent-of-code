@@ -536,6 +536,30 @@ dd > p {
     color: var(--io-white);
 }
 
+/* Visible grid, after tailwindcss.com: content sits in a column between two
+   rails, the gutters outside are hatched, and every row has faint rules above
+   and below it that run across the whole width. */
+
+.label {
+    display: block;
+    font-size: 0.8em;
+    line-height: 1.5;
+    color: var(--io-muted);
+}
+
+/* A row with full-width rules on top and bottom. */
+.day .puzzle h1,
+.day .puzzle h2,
+.day .puzzle .input-link,
+.day .puzzle pre,
+.home h1,
+.home h2,
+.home .lede,
+.home .grid {
+    border-block: 1px solid transparent;
+    border-image: var(--io-rule);
+}
+
 /* Day layout: the window is split into puzzle text on the left and an
    editor-like code pane on the right. Each pane scrolls on its own; the page
    itself does not scroll. */
@@ -547,6 +571,7 @@ html:has(.day) body {
 }
 
 .day {
+    --tab-height: 3.6rem;
     position: fixed;
     inset: 0;
     display: grid;
@@ -559,28 +584,92 @@ html:has(.day) body {
     overscroll-behavior: contain;
 }
 
+/* Puzzle pane: hatched padding, rails on the content edges. All layers
+   scroll with the content. */
 .day .puzzle {
-    padding: 2em 3em;
+    --gutter: 3rem;
+    --inset: 1.5rem;
+    padding: 0 var(--gutter) 6em;
+    background:
+        linear-gradient(var(--io-rail), var(--io-rail)) left var(--gutter) top 0 / 1px 100% no-repeat,
+        linear-gradient(var(--io-rail), var(--io-rail)) right var(--gutter) top 0 / 1px 100% no-repeat,
+        linear-gradient(var(--bg), var(--bg)) content-box,
+        var(--io-hatch);
+    background-attachment: local;
 }
 
-.day .puzzle > :first-child {
-    margin-block-start: 0;
+.day .puzzle > * {
+    margin-inline: 0;
+    padding-inline: var(--inset);
+}
+
+.day .puzzle > pre {
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+/* Top strip, lines up with the file tab of the code pane. */
+.day .puzzle > .label:first-child {
+    height: var(--tab-height);
+    line-height: var(--tab-height);
+    margin: 0;
+    border-block-end: 1px solid transparent;
+    border-image: conic-gradient(var(--io-line) 0 0) 0 0 1 / 0 0 1px / 0 100vw;
+}
+
+.day .puzzle h1 {
+    margin-block: 1.25em 0;
 }
 
 .day .puzzle .input-link {
-    font-size: 0.9em;
+    margin-block: 0;
+    font-size: 0.85em;
     color: var(--io-muted);
 }
 
 .day .puzzle .input-link p {
-    margin-block-start: 0;
+    margin-block: 0.6em;
 }
 
+.day .puzzle h2 {
+    margin-block: 3em 1em;
+}
+
+.day .puzzle pre {
+    margin-block: 1.5em;
+}
+
+.day .puzzle pre > code {
+    padding-inline: var(--inset);
+    background: var(--io-panel);
+    border: none;
+}
+
+/* Code pane: a file tab on top, then line numbers and code side by side. */
 .day .solution {
+    background: var(--io-panel);
+    border-inline-start: 1px solid var(--io-rail);
+}
+
+.day .solution .file-tab {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    height: var(--tab-height);
+    line-height: var(--tab-height);
+    padding-inline: 1.5em;
+    font-size: 0.8em;
+    color: var(--io-muted);
+    background: var(--bg);
+    border-block-end: 1px solid var(--io-line);
+}
+
+.day .solution .code {
     display: flex;
     align-items: flex-start;
-    background: var(--io-panel);
-    border-inline-start: 1px solid var(--io-border);
+    width: max-content;
+    min-width: 100%;
 }
 
 /* Gutter and code must share font size, line height and top padding so the
@@ -596,11 +685,13 @@ html:has(.day) body {
     flex: none;
     position: sticky;
     left: 0;
+    z-index: 1;
     margin: 0;
     padding-inline: 1.5em 1em;
     text-align: end;
     color: var(--io-muted);
     background: var(--io-panel);
+    border-inline-end: 1px solid var(--io-line);
     user-select: none;
 }
 
@@ -613,7 +704,7 @@ html:has(.day) body {
 .day .solution pre > code {
     border: none;
     background: transparent;
-    padding-inline: 0.5em 1.5em;
+    padding-inline: 1em 1.5em;
     overflow-x: visible;
 }
 
@@ -636,24 +727,126 @@ html:has(.day) body {
     }
 
     .day .puzzle {
-        padding: 1em 0;
+        --gutter: 1rem;
+        --inset: 1rem;
     }
 
     .day .solution {
         overflow-x: auto;
         border-inline-start: none;
     }
+
+    .day .solution .file-tab {
+        position: static;
+    }
 }
 
-/* Home page: list of all days per year. */
+/* Home page: hero, then one section per year with a grid of days. */
 
-.home ul {
-    list-style: none;
-    padding-inline-start: 0;
+html:has(.home) .page-wrapper {
+    background: var(--io-hatch) var(--bg);
 }
 
-.home li {
-    margin-block: 0.3em;
+html:has(.home) .page {
+    padding: 0;
+}
+
+html:has(.home) #mdbook-menu-bar {
+    margin: 0;
+    border-block-end: 1px solid var(--io-rail);
+}
+
+html:has(.home) .content {
+    padding: 0;
+}
+
+html:has(.home) .content main,
+html:has(.home) .home-footer {
+    box-sizing: border-box;
+    background: var(--bg);
+    border-inline: 1px solid var(--io-rail);
+}
+
+html:has(.home) .content main {
+    flex: 1;
+    padding-block-end: 6em;
+}
+
+.home {
+    --inset: 1.5rem;
+}
+
+.home > .label,
+.home h1,
+.home .lede,
+.home h2,
+.home .year > .label {
+    margin: 0;
+    padding-inline: var(--inset);
+}
+
+.home > .label {
+    padding-block-start: 5em;
+}
+
+.home h1.hero {
+    font-size: clamp(2.4em, 6vw, 3.6em);
+    line-height: 1.2;
+    padding-block: 0.1em;
+}
+
+.home .lede {
+    margin-block-start: 1.5em;
+    padding-block: 0.6em;
+    line-height: 1.75;
+}
+
+.home .year {
+    margin-block-start: 5em;
+}
+
+.home h2 {
+    font-size: 2em;
+    margin-block-end: 2em;
+}
+
+/* Cells: 1px gaps covered by each cell's outline, so neighbours share one
+   line and the outer lines sit on the rails. */
+.home .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1px;
+}
+
+.home .grid .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-height: 9em;
+    padding: 1.2em var(--inset);
+    outline: 1px solid var(--io-line);
+    background: var(--bg);
+    text-decoration: none;
+}
+
+.home .grid .cell .name {
+    flex: 1;
+    color: var(--io-bright);
+    font-size: 1.15em;
+    line-height: 1.4;
+}
+
+.home .grid .cell .meta {
+    font-size: 0.8em;
+    color: var(--io-muted);
+}
+
+.home .grid .cell:hover {
+    background: var(--io-hover);
+}
+
+.home .grid .cell:hover .name {
+    color: var(--io-cyan);
 }
 
 /* Footer at the bottom of the window, or below the list once it gets longer
@@ -678,7 +871,9 @@ html:has(.home-footer) .content main,
 .home-footer {
     max-width: var(--content-max-width);
     margin-inline: auto;
-    margin-block-start: auto;
-    padding-block: 2em 1em;
+    padding: 1.5em 1.5rem;
+    font-size: 0.85em;
     color: var(--io-muted);
+    border-block-start: 1px solid transparent;
+    border-image: conic-gradient(var(--io-line) 0 0) 1 0 0 / 1px 0 0 / 0 100vw;
 }

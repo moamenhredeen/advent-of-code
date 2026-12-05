@@ -4,10 +4,30 @@
 //! comment is rendered as markdown and the rest of the file as a code block.
 //! If `<year>/inputs/dayNN.txt` exists it is copied next to the page and
 //! linked under the title.
-//! The home page lists all days, newest year first.
+//! The home page shows a grid of all days per year, newest year first.
 
 use std::fs;
 use std::path::{Path, PathBuf};
+
+/// One solved day, as shown on the home page.
+struct Day {
+    name: String,
+    number: String,
+    title: String,
+    input: Option<Input>,
+}
+
+struct Input {
+    lines: usize,
+    bytes: usize,
+}
+
+impl Input {
+    fn summary(&self) -> String {
+        let noun = if self.lines == 1 { "line" } else { "lines" };
+        format!("{} {noun} · {:.1} KB", self.lines, self.bytes as f64 / 1024.0)
+    }
+}
 
 fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -18,36 +38,93 @@ fn main() {
     fs::create_dir_all(&out).unwrap();
 
     let mut summary = String::from("# Summary\n\n[Advent of Code](README.md)\n");
-    let mut home = String::new();
-    for year in years(&root) {
+    let mut sections = String::new();
+    let mut total = 0;
+    let years = years(&root);
+    for year in &years {
         summary += &format!("\n# {year}\n\n");
-        let mut list = format!("## {year}\n\n");
-        fs::create_dir_all(out.join(&year)).unwrap();
-        for day in days(&root.join(&year).join("src/bin")) {
-            let name = day.file_stem().unwrap().to_str().unwrap();
-            let source = fs::read_to_string(&day).unwrap();
-            let input = root.join(&year).join("inputs").join(format!("{name}.txt"));
-            let input = fs::read_to_string(&input).ok().map(|text| {
-                fs::write(out.join(&year).join(format!("{name}.txt")), &text).unwrap();
-                format!(
-                    "[📄 Input]({name}.txt) · {} lines · {:.1} KB",
-                    text.lines().count(),
-                    text.len() as f64 / 1024.0
-                )
+        fs::create_dir_all(out.join(year)).unwrap();
+        let mut list = Vec::new();
+        for file in days(&root.join(year).join("src/bin")) {
+            let name = file.file_stem().unwrap().to_str().unwrap().to_string();
+            let source = fs::read_to_string(&file).unwrap();
+            let input_path = root.join(year).join("inputs").join(format!("{name}.txt"));
+            let input = fs::read_to_string(&input_path).ok().map(|text| {
+                fs::write(out.join(year).join(format!("{name}.txt")), &text).unwrap();
+                Input {
+                    lines: text.lines().count(),
+                    bytes: text.len(),
+                }
             });
-            let (title, page) = render(&year, &source, input.as_deref());
-            fs::write(out.join(&year).join(format!("{name}.md")), page).unwrap();
+            let (title, page) = render(year, &name, &source, input.as_ref());
+            fs::write(out.join(year).join(format!("{name}.md")), page).unwrap();
             summary += &format!("- [{title}]({year}/{name}.md)\n");
-            list += &format!("- [{title}]({year}/{name}.md)\n");
+
+            // "Day 1: Trebuchet" -> ("1", "Trebuchet")
+            let (number, title) = match title.split_once(": ") {
+                Some((day, rest)) => (day.trim_start_matches("Day ").to_string(), rest.to_string()),
+                None => (name.trim_start_matches("day").to_string(), title),
+            };
+            list.push(Day {
+                name,
+                number,
+                title,
+                input,
+            });
         }
-        home = format!("{list}\n{home}");
+        total += list.len();
+        sections = home_section(year, &list) + &sections;
     }
     fs::write(out.join("SUMMARY.md"), summary).unwrap();
-    fs::write(
-        out.join("README.md"),
-        format!("<div class=\"home\">\n\n{home}</div>\n"),
-    )
-    .unwrap();
+
+    // The home page is raw HTML. It must not contain blank lines, or
+    // markdown would end the HTML block there and start parsing again.
+    let span = match (years.first(), years.last()) {
+        (Some(first), Some(last)) if first != last => format!("{first}–{last}"),
+        (Some(year), _) => year.clone(),
+        _ => String::new(),
+    };
+    let home = format!(
+        "<div class=\"home\">\n\
+         <div class=\"label\">// solutions · rust · {span}</div>\n\
+         <h1 class=\"hero\">Puzzle solutions in Rust</h1>\n\
+         <p class=\"lede\">{total} puzzles from <a href=\"https://adventofcode.com\">Advent of Code</a>, \
+         each with the puzzle text, the solution and the input.</p>\n\
+         {sections}</div>\n"
+    );
+    fs::write(out.join("README.md"), home).unwrap();
+}
+
+fn home_section(year: &str, days: &[Day]) -> String {
+    let count = days.len();
+    let noun = if count == 1 { "puzzle" } else { "puzzles" };
+    let mut html = format!(
+        "<section class=\"year\">\n\
+         <div class=\"label\">// {year} · {count} {noun}</div>\n\
+         <h2>{year}</h2>\n\
+         <div class=\"grid\">\n"
+    );
+    for day in days {
+        let meta = day.input.as_ref().map(Input::summary).unwrap_or_default();
+        html += &format!(
+            "<a class=\"cell\" href=\"{year}/{name}.html\">\
+             <span class=\"label\">day {number:0>2}</span>\
+             <span class=\"name\">{title}</span>\
+             <span class=\"meta\">{meta}</span>\
+             </a>\n",
+            name = day.name,
+            number = day.number,
+            title = escape(&day.title),
+        );
+    }
+    html + "</div>\n</section>\n"
+}
+
+fn escape(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 fn years(root: &Path) -> Vec<String> {
@@ -76,7 +153,7 @@ fn days(dir: &Path) -> Vec<PathBuf> {
     days
 }
 
-fn render(year: &str, source: &str, input: Option<&str>) -> (String, String) {
+fn render(year: &str, name: &str, source: &str, input: Option<&Input>) -> (String, String) {
     let mut lines = source.lines().peekable();
     let mut doc = Vec::new();
     while let Some(line) = lines.next_if(|l| l.starts_with("//!")) {
@@ -91,9 +168,16 @@ fn render(year: &str, source: &str, input: Option<&str>) -> (String, String) {
         .unwrap_or("Untitled");
     let prefix = format!("Advent of Code {year} ");
     let title = title.strip_prefix(&prefix).unwrap_or(title).to_string();
+    // The label row already says which day it is, so the heading only keeps
+    // the puzzle name.
+    let heading = title.split_once(": ").map_or(title.as_str(), |(_, rest)| rest);
+    let number = name.trim_start_matches("day");
     let mut body = doc.get(1..).unwrap_or_default().join("\n");
     if let Some(input) = input {
-        body = format!("\n<div class=\"input-link\">\n\n{input}\n\n</div>\n{body}");
+        body = format!(
+            "\n<div class=\"input-link\">\n\ninput · [{name}.txt]({name}.txt) · {}\n\n</div>\n{body}",
+            input.summary()
+        );
     }
 
     let gutter: Vec<String> = (1..=code.len().max(1)).map(|n| n.to_string()).collect();
@@ -101,7 +185,7 @@ fn render(year: &str, source: &str, input: Option<&str>) -> (String, String) {
     // The blank lines around the divs make mdBook render their content as
     // markdown.
     let page = format!(
-        "<div class=\"day\">\n<div class=\"puzzle\">\n\n# {title}\n{body}\n\n</div>\n<div class=\"solution\">\n<pre class=\"gutter\" aria-hidden=\"true\">{}</pre>\n\n````rust,noplayground\n{}\n````\n\n</div>\n</div>\n",
+        "<div class=\"day\">\n<div class=\"puzzle\">\n<div class=\"label\">// {year} · day {number}</div>\n\n# {heading}\n{body}\n\n</div>\n<div class=\"solution\">\n<div class=\"file-tab\">{year}/src/bin/{name}.rs</div>\n<div class=\"code\">\n<pre class=\"gutter\" aria-hidden=\"true\">{}</pre>\n\n````rust,noplayground\n{}\n````\n\n</div>\n</div>\n</div>\n",
         gutter.join("\n"),
         code.join("\n")
     );
