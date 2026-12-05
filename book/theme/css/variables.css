@@ -14,76 +14,82 @@
     --searchbar-margin-block-start: 5px;
 }
 
-/* Advent of Code palette, see https://adventofcode.com */
+/* Iosevka palette, see https://typeof.net/Iosevka/ */
 
 :root {
-    --aoc-bg: #0f0f23;
-    --aoc-fg: #cccccc;
-    --aoc-white: #ffffff;
-    --aoc-green: #00cc00;
-    --aoc-green-dim: #009900;
-    --aoc-green-light: #99ff99;
-    --aoc-gold: #ffff66;
-    --aoc-grey: #666677;
-    --aoc-code-bg: #10101a;
-    --aoc-border: #333340;
+    --io-bg: #101414;
+    --io-fg: #c7cccb;
+    --io-bright: #dee4e3;
+    --io-white: #fcfcfc;
+    --io-cyan: #75f4ff;
+    --io-teal: #56dcee;
+    --io-blue: #00ace9;
+    --io-green: #4db073;
+    --io-orange: #d78c50;
+    --io-red: #ec7d71;
+    --io-muted: #6e7372;
+    --io-panel: #141818;
+    --io-border: #333737;
+    --io-border-dim: #212525;
+    --io-hover: #c7cccb26;
+    --io-underline: #c7cccb60;
 
-    --bg: var(--aoc-bg);
-    --fg: var(--aoc-fg);
+    --bg: var(--io-bg);
+    --fg: var(--io-fg);
 
-    --sidebar-bg: var(--aoc-bg);
-    --sidebar-fg: var(--aoc-green-dim);
-    --sidebar-non-existant: #505060;
-    --sidebar-active: var(--aoc-green-light);
-    --sidebar-spacer: var(--aoc-border);
+    --sidebar-bg: var(--io-bg);
+    --sidebar-fg: var(--io-fg);
+    --sidebar-non-existant: #464a4a;
+    --sidebar-active: var(--io-cyan);
+    --sidebar-spacer: var(--io-border-dim);
 
-    --scrollbar: var(--aoc-border);
+    --scrollbar: var(--io-border);
 
-    --icons: var(--aoc-green-dim);
-    --icons-hover: var(--aoc-green-light);
+    --icons: var(--io-muted);
+    --icons-hover: var(--io-cyan);
 
-    --links: var(--aoc-green-dim);
+    --links: var(--io-bright);
 
-    --inline-code-color: var(--aoc-white);
+    --inline-code-color: var(--io-bright);
 
-    --theme-popup-bg: var(--aoc-bg);
-    --theme-popup-border: var(--aoc-border);
-    --theme-hover: var(--aoc-code-bg);
+    --theme-popup-bg: var(--io-bg);
+    --theme-popup-border: var(--io-border);
+    --theme-hover: var(--io-hover);
 
-    --quote-bg: var(--aoc-code-bg);
-    --quote-border: var(--aoc-border);
+    --quote-bg: var(--io-panel);
+    --quote-border: var(--io-border);
 
-    --warning-border: var(--aoc-gold);
+    --warning-border: var(--io-orange);
 
-    --table-border-color: var(--aoc-border);
-    --table-header-bg: var(--aoc-code-bg);
-    --table-alternate-bg: #13132b;
+    --table-border-color: var(--io-border);
+    --table-header-bg: var(--io-panel);
+    --table-alternate-bg: var(--io-panel);
 
-    --searchbar-border-color: var(--aoc-border);
-    --searchbar-bg: var(--aoc-code-bg);
-    --searchbar-fg: var(--aoc-fg);
-    --searchbar-shadow-color: var(--aoc-green);
-    --searchresults-header-fg: var(--aoc-grey);
-    --searchresults-border-color: var(--aoc-border);
-    --searchresults-li-bg: var(--aoc-code-bg);
-    --search-mark-bg: var(--aoc-green-dim);
+    --searchbar-border-color: var(--io-border);
+    --searchbar-bg: var(--io-panel);
+    --searchbar-fg: var(--io-fg);
+    --searchbar-shadow-color: var(--io-blue);
+    --searchresults-header-fg: var(--io-muted);
+    --searchresults-border-color: var(--io-border);
+    --searchresults-li-bg: var(--io-panel);
+    --search-mark-bg: var(--io-hover);
 
     --color-scheme: dark;
 
     /* Same as `--icons` */
-    --copy-button-filter: invert(32%) sepia(98%) saturate(1800%) hue-rotate(100deg) brightness(95%) contrast(105%);
+    --copy-button-filter: invert(47%) sepia(6%) saturate(250%) hue-rotate(120deg) brightness(92%) contrast(88%);
     /* Same as `--sidebar-active` */
-    --copy-button-filter-hover: invert(89%) sepia(20%) saturate(900%) hue-rotate(60deg) brightness(105%) contrast(102%);
+    --copy-button-filter-hover: invert(86%) sepia(35%) saturate(1100%) hue-rotate(150deg) brightness(104%) contrast(101%);
 
-    --footnote-highlight: var(--aoc-green);
+    --footnote-highlight: var(--io-cyan);
 
-    --overlay-bg: rgba(15, 15, 35, 0.6);
+    --overlay-bg: rgba(16, 20, 20, 0.6);
 
-    --blockquote-note-color: var(--aoc-green-light);
-    --blockquote-tip-color: var(--aoc-green);
-    --blockquote-important-color: var(--aoc-white);
-    --blockquote-warning-color: var(--aoc-gold);
-    --blockquote-caution-color: #ff6666;
+    --blockquote-note-color: var(--io-teal);
+    --blockquote-tip-color: var(--io-green);
+    --blockquote-important-color: var(--io-bright);
+    --blockquote-warning-color: var(--io-orange);
+    --blockquote-caution-color: var(--io-red);
 
-    --sidebar-header-border-color: var(--aoc-border);
+    --sidebar-header-border-color: var(--io-border-dim);
 }

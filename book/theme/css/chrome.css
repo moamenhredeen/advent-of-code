@@ -746,13 +746,13 @@ html:not(.js) .sidebar-resize-handle {
     margin: 10px;
 }
 
-/* Advent of Code chrome styles */
+/* Chrome styles after typeof.net/Iosevka */
 
-/* Title in the top bar, styled like the AoC logo. */
+/* Title in the top bar: thin and wide, like the Iosevka banner. */
 .menu-title {
-    color: var(--aoc-green);
-    font-weight: normal;
-    text-shadow: 0 0 2px var(--aoc-green), 0 0 5px var(--aoc-green);
+    color: var(--io-bright);
+    font-weight: 200;
+    font-stretch: 125%;
 }
 
 .menu-title a,

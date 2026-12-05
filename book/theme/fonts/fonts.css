@@ -35,3 +35,14 @@
   src: local('Iosevka Bold Italic'), local('Iosevka-BoldItalic'),
        url('{{ resource "fonts/iosevka-bolditalic.woff2" }}') format('woff2');
 }
+
+/* Thin wide cut for headings, as on typeof.net/Iosevka. */
+@font-face {
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-weight: 200;
+  font-stretch: 125%;
+  font-display: swap;
+  src: local('Iosevka Extended ExtraLight'), local('Iosevka-ExtendedExtraLight'),
+       url('{{ resource "fonts/iosevka-extended-extralight.woff2" }}') format('woff2');
+}

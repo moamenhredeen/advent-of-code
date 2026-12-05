@@ -1,43 +1,58 @@
 /*
- * Advent of Code highlighting scheme: mostly plain text, with keywords in
- * green and strings in gold, matching the colors of adventofcode.com.
+ * Iosevka highlighting scheme, after the code samples on typeof.net/Iosevka:
+ * keywords in blue, strings in green, types in orange, comments and
+ * punctuation dimmed.
  */
 
 .hljs {
     display: block;
     overflow-x: auto;
-    background: var(--aoc-code-bg);
-    color: var(--aoc-fg);
+    background: var(--io-panel);
+    color: var(--io-fg);
 }
 
 .hljs-comment,
-.hljs-quote {
-    color: var(--aoc-grey);
+.hljs-quote,
+.hljs-meta,
+.hljs-punctuation {
+    color: var(--io-muted);
+}
+
+.hljs-comment {
+    font-style: italic;
 }
 
 .hljs-keyword,
 .hljs-selector-tag {
-    color: var(--aoc-green);
+    color: var(--io-blue);
+}
+
+.hljs-operator {
+    color: var(--io-teal);
 }
 
 .hljs-title,
 .hljs-section {
-    color: var(--aoc-green-light);
+    color: var(--io-bright);
 }
 
 .hljs-string,
 .hljs-symbol,
-.hljs-bullet {
-    color: var(--aoc-gold);
+.hljs-bullet,
+.hljs-regexp {
+    color: var(--io-green);
+}
+
+.hljs-type,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-class .hljs-title {
+    color: var(--io-orange);
 }
 
 .hljs-number,
-.hljs-literal,
-.hljs-built_in,
-.hljs-builtin-name,
-.hljs-type,
-.hljs-meta {
-    color: var(--aoc-white);
+.hljs-literal {
+    color: var(--io-cyan);
 }
 
 .hljs-variable,
@@ -47,9 +62,8 @@
 .hljs-params,
 .hljs-name,
 .hljs-tag,
-.hljs-regexp,
 .hljs-link {
-    color: var(--aoc-fg);
+    color: var(--io-fg);
 }
 
 .hljs-emphasis {
@@ -61,9 +75,9 @@
 }
 
 .hljs-addition {
-    color: var(--aoc-green);
+    color: var(--io-green);
 }
 
 .hljs-deletion {
-    color: #ff6666;
+    color: var(--io-red);
 }

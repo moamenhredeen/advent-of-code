@@ -462,61 +462,78 @@ dd > p {
     max-height: calc(100% - (var(--img-padding) * 2));
 }
 
-/* Advent of Code content styles */
+/* Content styles after typeof.net/Iosevka: light text on near black, thin
+   wide headings, cyan accents, links with a thin underline. */
 
 .content {
-    line-height: 1.5;
+    line-height: 1.75;
 }
 
 .content a:link,
 .content a:visited {
-    color: var(--aoc-green-dim);
-    text-decoration: none;
+    color: var(--io-bright);
+    text-decoration: underline 1px var(--io-underline);
+    text-underline-offset: 0.25em;
 }
 
 .content a:hover {
-    color: var(--aoc-green-light);
-    text-decoration: none;
+    color: var(--io-cyan);
+    text-decoration-color: var(--io-cyan);
 }
 
-/* Headings: "--- Day 1: Dusty Shed ---" */
 .content h1,
-.content h2 {
-    color: var(--aoc-white);
-    font-size: 1em;
-    font-weight: normal;
-    margin-block: 1em;
-}
-
-.content h1::before,
-.content h2::before {
-    content: "--- ";
-}
-
-.content h1::after,
-.content h2::after {
-    content: " ---";
+.content h2,
+.content h3 {
+    color: var(--io-bright);
+    font-weight: 200;
+    font-stretch: 125%;
+    line-height: 1.375;
 }
 
 .content h1 {
-    text-shadow: 0 0 5px var(--aoc-white);
+    font-size: 2.4em;
+    margin-block: 0 0.75em;
+}
+
+.content h2 {
+    font-size: 1.5em;
+    margin-block: 2em 0.75em;
+}
+
+.content h3 {
+    font-size: 1.2em;
 }
 
 .content h1 a.header,
-.content h2 a.header {
+.content h2 a.header,
+.content h3 a.header {
     color: inherit;
+    text-decoration: none;
 }
 
 .content em {
-    color: var(--aoc-white);
+    color: var(--io-cyan);
     font-style: normal;
-    text-shadow: 0 0 5px var(--aoc-white);
+}
+
+.content strong {
+    color: var(--io-white);
 }
 
 .content code {
-    background: var(--aoc-code-bg);
-    border: 1px solid var(--aoc-border);
+    background: var(--io-panel);
+    border: 1px solid var(--io-border-dim);
     border-radius: 0;
+}
+
+.content hr {
+    border: none;
+    border-block-start: 1px solid var(--io-border);
+}
+
+::selection {
+    background: var(--io-blue);
+    color: var(--io-white);
 }
 
 /* Day layout: the window is split into puzzle text on the left and an
@@ -552,7 +569,7 @@ html:has(.day) body {
 
 .day .puzzle .input-link {
     font-size: 0.9em;
-    color: var(--aoc-grey);
+    color: var(--io-muted);
 }
 
 .day .puzzle .input-link p {
@@ -562,8 +579,8 @@ html:has(.day) body {
 .day .solution {
     display: flex;
     align-items: flex-start;
-    background: var(--aoc-code-bg);
-    border-inline-start: 1px solid var(--aoc-border);
+    background: var(--io-panel);
+    border-inline-start: 1px solid var(--io-border);
 }
 
 /* Gutter and code must share font size, line height and top padding so the
@@ -582,8 +599,8 @@ html:has(.day) body {
     margin: 0;
     padding-inline: 1.5em 1em;
     text-align: end;
-    color: var(--aoc-grey);
-    background: var(--aoc-code-bg);
+    color: var(--io-muted);
+    background: var(--io-panel);
     user-select: none;
 }
 
@@ -663,5 +680,5 @@ html:has(.home-footer) .content main,
     margin-inline: auto;
     margin-block-start: auto;
     padding-block: 2em 1em;
-    color: var(--aoc-grey);
+    color: var(--io-muted);
 }
