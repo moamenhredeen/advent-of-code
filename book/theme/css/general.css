@@ -550,6 +550,15 @@ html:has(.day) body {
     margin-block-start: 0;
 }
 
+.day .puzzle .input-link {
+    font-size: 0.9em;
+    color: var(--aoc-grey);
+}
+
+.day .puzzle .input-link p {
+    margin-block-start: 0;
+}
+
 .day .solution {
     display: flex;
     align-items: flex-start;

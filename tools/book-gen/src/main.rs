@@ -2,6 +2,8 @@
 //!
 //! Every `<year>/src/bin/dayNN.rs` becomes one page: the leading `//!` doc
 //! comment is rendered as markdown and the rest of the file as a code block.
+//! If `<year>/inputs/dayNN.txt` exists it is copied next to the page and
+//! linked under the title.
 //! The home page lists all days, newest year first.
 
 use std::fs;
@@ -24,7 +26,16 @@ fn main() {
         for day in days(&root.join(&year).join("src/bin")) {
             let name = day.file_stem().unwrap().to_str().unwrap();
             let source = fs::read_to_string(&day).unwrap();
-            let (title, page) = render(&year, &source);
+            let input = root.join(&year).join("inputs").join(format!("{name}.txt"));
+            let input = fs::read_to_string(&input).ok().map(|text| {
+                fs::write(out.join(&year).join(format!("{name}.txt")), &text).unwrap();
+                format!(
+                    "[📄 Input]({name}.txt) · {} lines · {:.1} KB",
+                    text.lines().count(),
+                    text.len() as f64 / 1024.0
+                )
+            });
+            let (title, page) = render(&year, &source, input.as_deref());
             fs::write(out.join(&year).join(format!("{name}.md")), page).unwrap();
             summary += &format!("- [{title}]({year}/{name}.md)\n");
             list += &format!("- [{title}]({year}/{name}.md)\n");
@@ -65,7 +76,7 @@ fn days(dir: &Path) -> Vec<PathBuf> {
     days
 }
 
-fn render(year: &str, source: &str) -> (String, String) {
+fn render(year: &str, source: &str, input: Option<&str>) -> (String, String) {
     let mut lines = source.lines().peekable();
     let mut doc = Vec::new();
     while let Some(line) = lines.next_if(|l| l.starts_with("//!")) {
@@ -80,7 +91,10 @@ fn render(year: &str, source: &str) -> (String, String) {
         .unwrap_or("Untitled");
     let prefix = format!("Advent of Code {year} ");
     let title = title.strip_prefix(&prefix).unwrap_or(title).to_string();
-    let body = doc.get(1..).unwrap_or_default().join("\n");
+    let mut body = doc.get(1..).unwrap_or_default().join("\n");
+    if let Some(input) = input {
+        body = format!("\n<div class=\"input-link\">\n\n{input}\n\n</div>\n{body}");
+    }
 
     let gutter: Vec<String> = (1..=code.len().max(1)).map(|n| n.to_string()).collect();
 
