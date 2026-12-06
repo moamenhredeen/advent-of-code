@@ -109,61 +109,188 @@
 //!
 //! Analyze your map of all the trees in the area. How many squares does the map
 //! contain?
-
-use std::collections::HashMap;
+//!
+//! ## Part 2
+//!
+//! As you're finishing your analysis, one of the Elves points out that the
+//! local afforestation protocols don't actually require that the trees be
+//! planted in a grid-aligned way. The resulting squares might be rotated!
+//!
+//! Your job is once again to count squares, but now, you'll need to include
+//! squares at any rotation. For example, these maps each contain one square:
+//! ```
+//! #...#
+//! .....
+//! .....
+//! .....
+//! #...#
+//! ```
+//!
+//! ```
+//! .#...
+//! ....#
+//! .....
+//! #....
+//! ...#.
+//! ```
+//!
+//! ```
+//! ..#..
+//! .....
+//! #...#
+//! .....
+//! ..#..
+//! ```
+//!
+//! ```
+//! ....#..
+//! .......
+//! #......
+//! .......
+//! ......#
+//! .......
+//! ..#....
+//! ```
+//!
+//! These maps each contain 6 squares (four small squares, a medium square, and
+//! a large square):
+//!
+//! ```
+//! #..#..#
+//! .......
+//! .......
+//! #..#..#
+//! .......
+//! .......
+//! #..#..#
+//! ```
+//!
+//! ```
+//! ..#....
+//! ....#..
+//! .#....#
+//! ...#...
+//! #....#.
+//! ..#....
+//! ....#..
+//! ```
+//!
+//! This map contains 5 squares:
+//!
+//! ```
+//! #.###
+//! .##.#
+//! ##.##
+//! .#.#.
+//! .##.#
+//! ```
+//!
+//! This map contains 196 squares:
+//!
+//! ```
+//! #######
+//! #######
+//! #######
+//! #######
+//! #######
+//! #######
+//! #######
+//! ```
+//!
+//! Analyze your map again. Allowing for rotated squares, how many squares does
+//! the map contain?
 
 const INPUT: &str = include_str!("../../inputs/day03.txt");
 
-// #(1,1)    .   #(1,3)   .   #(1,5)
-// .         .      .     .     .
-// #(3,1)    .   #(3,3)   .   #(3,5)
-// .         .      .     .      .
-// #(5,1)    .   #(5,3)   .   #(5,5)
-//
-// 1:1 - 1:3
-// 2:1 - 2:3
-//
-// rows:
-// - 1 [ 1, 3, 5 ] *
-// - 3 [ 1, 3, 5 ]
-// - 5 [ 1, 3, 5 ]
-
 fn main() {
-    let mut map: HashMap<usize, Vec<usize>> = HashMap::new();
-    let matrix: Vec<Vec<usize>> = INPUT
+    let part1 = part1();
+    println!("Part 1: {}", part1);
+
+    let part2 = part2();
+    println!("Part 2: {}", part2);
+}
+
+fn part1() -> u32 {
+    let matrix: Vec<Vec<bool>> = INPUT
         .lines()
         .map(|line| {
             line.bytes()
-                .enumerate()
-                .filter(|e| e.1 == b'#')
-                .map(|e| e.0)
+                .map(|e| if e == b'#' { true } else { false })
                 .collect()
         })
         .collect();
 
+    let l = matrix.len();
     let mut total: u32 = 0;
-    for (i, row) in matrix.iter().enumerate() {
-        if row.len() <= 1 {
-            continue;
-        }
-        let mut vlines: HashMap<usize, Vec<usize>> = HashMap::new();
-        for &col in row {
-            let curr_vlines: Vec<usize> = matrix
-                .iter()
-                .enumerate()
-                .take(i)
-                .filter(|e| e.1.contains(&col))
-                .map(|e| e.0)
-                .collect();
-            for curr_vline in curr_vlines.iter() {
-                if vlines.contains_key(&(i - curr_vline)) {
-                    total += 1;
-                    todo!();
+    for i in 0..l {
+        for j in 0..l {
+            if matrix[i][j] {
+                for k in (j + 1)..l {
+                    if matrix[i][k] {
+                        let rect_width = k - j;
+                        if i + rect_width >= l {
+                            continue;
+                        }
+                        if matrix[i + rect_width][k] && matrix[i + rect_width][j] {
+                            total += 1;
+                        }
+                    }
                 }
             }
-            vlines.insert(col, curr_vlines);
         }
     }
+    total
+}
 
-    println!("part 1: {}", total);
+fn part2() -> u32 {
+    let matrix: Vec<Vec<bool>> = INPUT
+        .lines()
+        .map(|line| {
+            line.bytes()
+                .map(|e| if e == b'#' { true } else { false })
+                .collect()
+        })
+        .collect();
+
+    let l = matrix.len();
+    let mut total: u32 = 0;
+    for i in 0..l {
+        for j in 0..l {
+            if matrix[i][j] {
+                for v in i..l {
+                    for k in (j + 1)..l {
+                        if matrix[v][k] {
+                            // d =  p2 - p1 (displacement vector)
+                            let d_x = v - i;
+                            let d_y = k - j;
+
+                            // n = (dy, -dx)
+                            // did not calculate it to avoid casting
+
+                            if (j as i32 - d_x as i32) < 0 || (k as i32 - d_x as i32) < 0 {
+                                continue;
+                            }
+
+                            // p3 = p1 + n
+                            let p3_x = i + d_y;
+                            let p3_y = j - d_x;
+
+                            // p4 = p2 + n
+                            let p4_x = v + d_y;
+                            let p4_y = k - d_x;
+
+                            if p3_x >= l || p3_y >= l || p4_x >= l || p4_y >= l {
+                                continue;
+                            }
+
+                            if matrix[p3_x][p3_y] && matrix[p4_x][p4_y] {
+                                total += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    total
 }
