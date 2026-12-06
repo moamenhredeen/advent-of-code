@@ -27,7 +27,7 @@
     --io-green: #4db073;
     --io-orange: #d78c50;
     --io-red: #ec7d71;
-    --io-muted: #6e7372;
+    --io-muted: #8a8f8e; /* 5.7:1 on --io-bg, WCAG AA needs 4.5:1 */
     --io-panel: #141818;
     --io-border: #333737;
     --io-border-dim: #212525;

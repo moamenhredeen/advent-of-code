@@ -58,9 +58,18 @@ a > .hljs {
 }
 
 .right-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     margin: 0 15px;
 }
+/* Hit area of at least 32x32 px around each icon (WCAG target size). */
 .right-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
     text-decoration: none;
 }
 

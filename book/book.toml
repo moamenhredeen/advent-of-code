@@ -3,6 +3,7 @@ title = "Advent of Code"
 authors = ["Moamen Hraden"]
 language = "en"
 src = "src"
+description = "Advent of Code puzzle solutions in Rust, with the puzzle text, the solution and the input for every day."
 
 [output.html]
 site-url = "/advent-of-code/"
